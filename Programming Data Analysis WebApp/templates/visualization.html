@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Visualization</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-10 font-sans bg-gray-100">
+
+  
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-purple-700">Exploratory Data Analysis</h1>
+  </div>
+
+  
+  <div class="flex justify-center">
+    <div class="flex flex-col bg-white border border-gray-200 rounded-lg shadow-sm md:flex-row md:max-w-3xl hover:bg-gray-50 transition">
+      
+    <img class= "object-cover w-full rounded-t-lg h-96 md:h-auto md:w-48 md:rounded-none md:rounded-s-lg" src="static\assets\img\eda.jpg"
+     alt="EDA"
+     class="w-32 h-32 mx-auto mt-6 mb-4" />
+
+
+      
+      <div class="flex flex-col justify-between p-6 leading-relaxed">
+        <h2 class="mb-3 text-2xl font-bold tracking-tight text-gray-900">What will we analyze?</h2>
+        <p class="text-gray-700 mb-2">
+          Here, each column in the dataset is explored to gain some useful information.
+        </p>
+        <p class="text-gray-700">
+          Here, we will analyze:
+        </p>
+        <ul class="text-gray-700 list-disc list-inside mt-2">
+          <li>Categorical  columns</li>
+          <li>Numeric columns</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+<!-- Categorical Columns Card -->
+<div class="flex justify-center mt-12">
+  <div class="block max-w-3xl w-full p-6 bg-blue-100 border border-blue-300 rounded-lg shadow-sm hover:bg-blue-200 transition">
+    <h5 class="mb-2 text-2xl font-bold tracking-tight text-blue-900">Categorical Columns</h5>
+    <p class="font-normal text-blue-800">
+      The following columns are considered categorical in our dataset.
+    </p>
+  </div>
+</div>
+
+<!-- Categorical List -->
+<div class="max-w-3xl mx-auto mt-6 bg-white p-6 rounded shadow">
+  <ul class="list-disc list-inside text-gray-700">
+    <li>Experience Level</li>
+    <li>Job Titles</li>
+    <li>Employment Type</li>
+    <li>Employee Residence and Location</li>
+    <li>Company Size</li>
+  </ul>
+</div>
+
+
+<!-- Experience Level Treemap + Description Card -->
+<div class="max-w-3xl mx-auto mt-6 bg-white border border-gray-200 rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold text-blue-900 mb-2">Experience Level</h2>
+  <p class="text-gray-700">
+    This column describes the seniority level of the employee such as Entry-level (EN), Mid-level (MI), Senior (SE), or Executive (EX).
+  </p>
+  <!-- Treemap Plot -->
+  <div class="mb-6">
+    {{ plot_html | safe }}
+  </div>
+
+  <!-- Explanation Text -->
+  <p class="text-gray-700 text-base leading-relaxed">
+    <span class="font-semibold">Senior-level</span> jobs make up the largest portion with <span class="text-blue-700 font-semibold">46%</span>, followed by <span class="font-semibold">Mid-level</span> occupations. urprisingly enough, <span class="font-semibold text-red-600">Executive-level</span> jobs  make up only <span class="font-semibold text-red-600">4.28%</span> of the total.
+  </p>
+</div>
+
+<!-- Job Titles Section -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-blue-900 mb-2">Job Titles</h2>
+  <p class="text-gray-700 mb-4">
+    There are <span class="font-semibold text-blue-800">{{ job_title_count }}</span> unique job titles recorded in the dataset. 
+  </p>
+  <p class="text-gray-700 mb-6">
+    The most commonly appearing roles were analyzed. This chart highlights the <span class="font-semibold">top 5 most frequent job titles</span> among all entries.
+  </p>
+
+  <!-- Bar Plot -->
+  <div class="mb-6">
+    {{ job_plot_html | safe }}
+  </div>
+
+  <!-- Analysis Text -->
+  <p class="text-gray-700 text-base leading-relaxed">
+    It is shown that only few roles dominate the job landscape, with certain titles appearing far more frequently than others. This indicates strong demand for specific positions within the data industry.
+  </p>
+</div>
+
+<!-- WordCloud Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-blue-900 mb-4">WordCloud of Job Titles</h2>
+  <p class="text-gray-700 mb-6">
+    The WordCloud  highlights the most frequent job titles in the dataset. Larger and darker words represent more common roles, giving a quick visual impression of the job market distribution.
+  </p>
+  <img src="{{ url_for('static', filename=wordcloud_image) }}" alt="WordCloud of Job Titles" class="w-full rounded shadow">
+
+
+</div>
+
+<!-- Employment Type Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-blue-900 mb-4">Employment Type</h2>
+  <p class="text-gray-700 mb-6">
+    There are four categories for employment type in the dataset: <strong>Full-time</strong>, <strong>Part-time</strong>,
+    <strong>Contract</strong>, and <strong>Freelance</strong>. The bar chart below shows the frequency distribution of each type.
+  </p>
+
+  <!-- Employment Type Bar Plot -->
+  <div class="mb-6">
+    {{ employment_plot_html | safe }}
+  </div>
+
+  <!-- Analysis text -->
+  <p class="text-gray-700 text-base leading-relaxed">
+    Full-time roles dominate the dataset by a large margin, indicating that most data science jobs are offered as full-time positions.
+    Contract and freelance positions appear far less frequently, suggesting more traditional employment structures in the industry.
+  </p>
+</div>
+
+<!-- Employee Residence Map Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-blue-900 mb-4">Employee Residence</h2>
+  <p class="text-gray-700 mb-6">
+    We'll explore the countries where employees reside. The map below visualizes the distribution using a choropleth map where darker colors indicate more employees.
+  </p>
+
+  <!-- Choropleth Map -->
+  <div class="mb-6">
+    {{ residence_map_html | safe }}
+  </div>
+
+   <div class="mb-6">
+    {{ top_locations_html | safe }}
+  </div>
+  <!-- Analysis text -->
+  <p class="text-gray-700 text-base leading-relaxed">
+    The choropleth map indicates that the United States has the highest concentration of data science professionals among all countries represented in the dataset. This reflects the strong presence and demand for data-related roles in the American tech industry.
+
+
+  </p>
+</div>
+
+<!-- Company Size Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-blue-900 mb-4">Company Size</h2>
+  <div class="mb-6">
+    {{ company_size_plot_html | safe }}
+  </div>
+ <p class="text-gray-700 text-base leading-relaxed">
+This chart shows how company sizes are distributed across the dataset. It appears that mid-sized and large companies dominate, indicating strong demand and hiring capacity for data roles within well-established firms.
+
+
+
+  </p>
+</div>
+
+<div class="flex justify-center mt-12">
+  <div class="block max-w-3xl w-full p-6 bg-green-100 border border-green-300 rounded-lg shadow-sm hover:bg-green-200 transition">
+    <h5 class="mb-2 text-2xl font-bold tracking-tight text-green-900">Numerical Columns</h5>
+    <p class="font-normal text-green-800">
+      The following columns are considered Numerical in our dataset.
+    </p>
+  </div>
+</div>
+<!-- Numerical List -->
+<div class="max-w-3xl mx-auto mt-6 bg-white p-6 rounded shadow">
+  <ul class="list-disc list-inside text-gray-700">
+    <li>Work Year</li>
+    <li>Salary</li>
+    <li>Salary in USD </li>
+    <li>Remote Ratio</li>
+  </ul>
+</div>
+<!-- Work Year Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-green-900 mb-4">Work Year</h2>
+  <div class="mb-6">
+    {{ work_year_plot_html | safe }}
+  </div>
+  <p class="text-gray-700 text-base leading-relaxed">
+    The pie chart illustrates the distribution of records across work years. The year 2022 accounts for the majority of entries at 52.4%, followed by 2021 with 35.7%. This reflects a recent surge in data science job records.
+  </p>
+</div>
+<!-- Salary Analysis Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-green-900 mb-4">Salary in USD</h2>
+
+  <!-- BoxPlot -->
+  <div class="mb-6">
+    {{ salary_box_html | safe }}
+  </div>
+
+  <!-- DistPlot -->
+  <div class="mb-6">
+    {{ salary_dist_html | safe }}
+  </div>
+
+  <p class="text-gray-700 text-base leading-relaxed">
+    The visualizations above show the spread of salaries across different positions. The boxplot helps identify salary outliers and variation, while the distribution plot shows overall skewness of the data.<br> <br><hr>
+
+    <p class="text-gray-700 text-base leading-relaxed"><br><br> <strong class="text-green-800">The box plot</strong>  reveals that while most data science salaries range from around 60K to 150K USD, the presence of several outliers above 300K indicates a few high-paying roles.<br> <strong class="text-blue-800" > The distribution plot</strong>  confirms this with a right-skewed curve, showing that most professionals earn below 150K, while only a few reach the highest salary ranges.</p>
+  </p>
+</div>
+
+<!-- Remote Ratio Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-green-800 mb-4">Remote Work Ratio</h2>
+  <p class="text-gray-700 mb-6">
+    The chart below visualizes the distribution of remote work ratios among employees. It distinguishes between fully remote, partially remote, and on-site roles.
+  </p>
+
+  <!-- Plot -->
+  <div class="mb-6">
+    {{ remote_plot_html | safe }}
+  </div>
+
+  <!-- Analysis -->
+  <p class="text-gray-700 text-base leading-relaxed">
+    Most positions are categorized as <span class="font-semibold text-green-800">Fully Remote</span>, reflecting the increasing flexibility in remote work. A smaller portion represents hybrid or on-site roles, highlighting the shift in work culture post-pandemic.
+  </p>
+</div>
+<!-- Remote Ratio by Work Year -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold text-green-900 mb-4">Remote Ratio by Work Year</h2>
+  <p class="text-gray-700 mb-6">
+    This radar chart shows how remote work patterns have changed over the years. 
+    It appears that in 2022, a higher portion of employees were fully remote compared to 2020 and 2021.
+  </p>
+  <div class="mb-6">
+    {{ remote_year_html | safe }}
+  </div>
+</div>
+
+<div class="flex justify-center mt-12">
+  <div class="block max-w-3xl w-full p-6 bg-violet-100 border border-violet-300 rounded-lg shadow-sm hover:bg-violet-200 transition">
+    <h5 class="mb-2 text-2xl font-bold tracking-tight text-violet-900">Experience Level Insights</h5>
+    <p class="font-normal text-violet-800">
+     This part shows how job details change based on experience level.
+    </p>
+  </div>
+</div>
+<div class="max-w-3xl mx-auto mt-6 bg-white p-6 rounded shadow">
+  <ul class="list-disc list-inside text-gray-700">
+    <li>Employment Type by Experience</li>
+    <li>Top 3 Job Titles by Experience</li>
+    <li>Company Size by Experience</li>
+  </ul>
+</div>
+
+<!-- Employment Type by Experience Level Card -->
+<div class="max-w-3xl mx-auto mt-6 bg-white p-6 rounded shadow">
+  <h2 class="text-2xl font-bold text-violet-900 mb-4">Employment Type by Experience </h2>
+  
+  <p class="text-gray-700 mb-6">
+    This chart displays how employment types are distributed across different experience levels. 
+    It's clear that <span class="font-semibold text-blue-700">full-time roles dominate</span> across all levels, 
+    especially among senior-level employees. 
+    Meanwhile, <span class="font-semibold text-yellow-600">freelance</span> and <span class="font-semibold text-red-600">contract</span> roles appear more frequently at executive and senior levels.
+  </p>
+
+  <!-- Plotly Chart -->
+  <div class="mb-4">
+    {{ employment_experience_html | safe }}
+  </div>
+</div>
+
+<!-- Top 3 Job Titles by Experience Level Card -->
+<div class="max-w-3xl mx-auto mt-6 bg-white p-6 rounded shadow">
+  <h2 class="text-2xl font-bold text-violet-900 mb-4">Top 3 Job Titles by Experience </h2>
+  <p class="text-gray-700 mb-6">
+    This chart highlights the top 3 most frequent job titles for each experience level. 
+    For instance, entry-level professionals are mostly hired as <strong>Data Analysts</strong>, 
+    while executive-level roles often include <strong>Directors and Heads of Data</strong>. 
+    This breakdown helps us understand what kind of roles dominate at different stages of a data science career.
+  </p>
+  {{ top3_jobtitle_html | safe }}
+</div>
+
+<!-- Company Size by Experience Level -->
+<div class="max-w-3xl mx-auto mt-6 bg-white p-6 rounded shadow">
+  <h2 class="text-2xl font-bold text-violet-900 mb-4">Company Size by Experience</h2>
+
+  <!-- Plotly Chart -->
+  <div class="mb-6">
+    {{ exlevel_size_html | safe }}
+  </div>
+
+  <!-- Analysis -->
+  <p class="text-gray-700 text-base leading-relaxed">
+    This chart explores how different experience levels are distributed across company sizes. 
+    <strong>Entry-level</strong> employees tend to work more often in <strong>medium-sized companies</strong>, possibly due to greater onboarding and mentoring opportunities.
+    <strong>Mid-level</strong> and <strong>Senior-level</strong> professionals are more evenly spread across company sizes, reflecting their adaptability and value in both small and large organizations.
+    <strong>Executive-level</strong> employees are most commonly found in <strong>large companies</strong>, which typically have more structured leadership roles and larger operational scopes.
+  </p>
+</div>
+
+<div class="flex justify-center mt-12">
+  <div class="block max-w-3xl w-full p-6 bg-pink-100 border border-pink-300 rounded-lg shadow-sm hover:bg-pink-200 transition">
+    <h5 class="mb-2 text-2xl font-bold text-center tracking-tight text-pink-900">Eperience vs Employment Type Heat Map</h5>
+  </div>
+</div>
+
+<!-- Pivot Heatmap Card -->
+<div class="max-w-3xl mx-auto mt-12 bg-white border border-gray-200 rounded-lg shadow p-6">
+  <p class="text-gray-700 mb-6">
+    This heatmap visualizes how different employment types are distributed across various experience levels. It helps identify patterns such as which seniority levels are more associated with full-time, contract, or freelance roles.
+  </p>
+  <img src="{{  url_for('static', filename='uploads/heatmap.png') }}" alt="Heatmap: Experience vs Employment Type" class="w-full rounded shadow">
+</div>
+
+
+<div class="flex justify-center mt-10">
+  <a href="/filter" class="px-6 py-3 bg-purple-700 text-white font-semibold rounded hover:bg-purple-800 transition">
+    Go to Data Filtering Page
+  </a>
+</div>
+
+</body>
+</html>
